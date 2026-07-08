@@ -1,0 +1,10 @@
+scan_id,point_id,fsm_x_cmd,fsm_y_cmd,repeat_index,mu_low_v,mu_high_v,sigma_low_v,sigma_high_v,noise_used_v,v_min_v,v_max_v,adc_min_v,adc_max_v,clipped,sample_count_low,sample_count_high,scope_bandwidth_hz,bit_rate_bps,notes
+example_static_scan,p01,-0.20,-0.20,1,0.012,0.182,0.0042,0.0051,,0.002,0.198,-1.0,1.0,false,20000,20000,20000000,1000000,example low-left grid point
+example_static_scan,p02,0.00,-0.20,1,0.012,0.241,0.0041,0.0055,,0.001,0.260,-1.0,1.0,false,20000,20000,20000000,1000000,example lower-center grid point
+example_static_scan,p03,0.20,-0.20,1,0.013,0.205,0.0043,0.0054,,0.002,0.223,-1.0,1.0,false,20000,20000,20000000,1000000,example low-right grid point
+example_static_scan,p04,-0.20,0.00,1,0.012,0.276,0.0042,0.0062,,0.001,0.298,-1.0,1.0,false,20000,20000,20000000,1000000,example middle-left grid point
+example_static_scan,p05,0.00,0.00,1,0.012,0.356,0.0041,0.0068,,0.001,0.381,-1.0,1.0,false,20000,20000,20000000,1000000,example center grid point
+example_static_scan,p06,0.20,0.00,1,0.013,0.315,0.0044,0.0067,,0.002,0.339,-1.0,1.0,false,20000,20000,20000000,1000000,example middle-right grid point
+example_static_scan,p07,-0.20,0.20,1,0.012,0.231,0.0042,0.0058,,0.001,0.249,-1.0,1.0,false,20000,20000,20000000,1000000,example upper-left grid point
+example_static_scan,p08,0.00,0.20,1,0.012,0.302,0.0042,0.0064,,0.001,0.325,-1.0,1.0,false,20000,20000,20000000,1000000,example upper-center grid point
+example_static_scan,p09,0.20,0.20,1,0.013,0.268,0.0043,0.0065,,0.001,0.293,-1.0,1.0,false,20000,20000,20000000,1000000,example upper-right grid point
