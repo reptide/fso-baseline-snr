@@ -1,4 +1,102 @@
-# Optical Receiver Physics & Link Characterization: Reference Notes
+# FSO Baseline SNR: Theory and Experimental Benchmarking
+
+This repository started as theory notes for free-space optical (FSO)
+receiver SNR. It now also includes a lightweight experimental baseline for a
+photodiode-based digital OOK link using a fast steering mirror (FSM) for
+static alignment.
+
+The goal is to keep the physics reference intact while adding lab-ready
+measurement conventions, data templates, and simple Python scripts that turn
+oscilloscope/FSM scan data into repeatable baseline metrics.
+
+## What This Baseline Measures
+
+The first experimental benchmark is a static FSM alignment scan:
+
+1. Hold the optical transmitter in known OOK low/high states.
+2. Sweep FSM X/Y commands around the nominal alignment point.
+3. Record photodiode receiver voltages and noise at each FSM point.
+4. Reject or flag clipped measurements.
+5. Select the best repeatable point by SNR, not by peak voltage alone.
+
+The best static FSM command is the highest repeatable SNR point without ADC,
+TIA, or oscilloscope clipping. This point becomes the reference for later
+jitter injection and correction-algorithm tests.
+
+## Digital OOK Measurement Conventions
+
+For all digital OOK measurements in this repository:
+
+* `Delta V = V_high - V_low`
+* `SNR_step = (Delta V)^2 / sigma^2`
+* `SNR_decision = ((Delta V / 2)^2) / sigma^2`
+* `SNR_step_dB = 20 log10(Delta V / sigma)`
+* `SNR_decision_dB = 20 log10((Delta V / 2) / sigma)`
+* `Q-factor = (mu_high - mu_low) / (sigma_high + sigma_low)`
+* `BER estimate = Q((mu_high - mu_low) / (sigma_high + sigma_low))`
+
+For static scan data, the scripts use the explicit `noise_used_v` column when
+it is provided. If that field is blank, they use
+`max(sigma_high_v, sigma_low_v)` as a conservative scalar noise value for the
+SNR calculations. The Q-factor and BER estimate always use the separate high
+and low state standard deviations.
+
+## Repository Map
+
+* [docs/06-photodiode-receiver-chain.md](docs/06-photodiode-receiver-chain.md)
+  documents the detector, TIA, filtering, digitizer, and clipping checks.
+* [docs/07-static-fsm-snr-benchmark.md](docs/07-static-fsm-snr-benchmark.md)
+  defines the static FSM scan procedure and best-point selection rule.
+* [docs/08-jitter-and-correction-benchmark.md](docs/08-jitter-and-correction-benchmark.md)
+  defines the comparison format for later jitter/correction tests.
+* [docs/09-lab-checklists.md](docs/09-lab-checklists.md)
+  provides short setup, capture, and review checklists.
+* [data/templates/fsm_static_scan_template.csv](data/templates/fsm_static_scan_template.csv)
+  is the starting CSV format for FSM X/Y scan measurements.
+* [scripts/analyze_fsm_static_scan.py](scripts/analyze_fsm_static_scan.py)
+  computes SNR, Q-factor, BER estimate, clipping flags, best point, JSON
+  summary, annotated CSV, and heatmaps.
+* [scripts/plot_snr_heatmap.py](scripts/plot_snr_heatmap.py)
+  plots any X/Y scan value column as a heatmap.
+* [scripts/compare_jitter_cases.py](scripts/compare_jitter_cases.py)
+  compares later static, jittered, and corrected benchmark cases.
+
+## Quick Start
+
+Install the small analysis stack:
+
+```bash
+python -m pip install -r requirements.txt
+```
+
+Analyze a static FSM scan:
+
+```bash
+python scripts/analyze_fsm_static_scan.py \
+  data/templates/fsm_static_scan_template.csv \
+  --output-dir results/fsm_static_scan
+```
+
+Plot one metric from an annotated scan CSV:
+
+```bash
+python scripts/plot_snr_heatmap.py \
+  results/fsm_static_scan/fsm_static_scan_template_metrics.csv \
+  --value-column snr_step_db \
+  --output results/fsm_static_scan/snr_step_db_heatmap.png
+```
+
+Compare later jitter/correction cases:
+
+```bash
+python scripts/compare_jitter_cases.py path/to/jitter_cases.csv \
+  --baseline-case static_baseline \
+  --output-dir results/jitter_comparison
+```
+
+---
+
+## Optical Receiver Physics & Link Characterization: Reference Notes
 
 Personal reference notes on SNR, noise summation, square-law detection, and
 BER for direct-detection optical links. Compiled while studying ahead of an
@@ -186,4 +284,5 @@ to reflect the hardware's true capacity.
 
 ---
 
-*Personal study notes — theory reference only, ahead of the actual FSO baseline characterization experiment.*
+*Original theory reference notes preserved as the physics foundation for the
+experimental FSO baseline workflow above.*
